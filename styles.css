@@ -204,7 +204,8 @@ h2 {
 .tag-letter {
   background: #bee3f8;
   color: #2c5282;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.3px;
 }
 
 .tag-value {

@@ -29,6 +29,18 @@ const els = {
 function loadScenes() {
   const raw = localStorage.getItem(STORAGE_KEY);
   state.scenes = raw ? JSON.parse(raw) : [];
+  const map = { a: 'MOVE', b: 'KEEP', c: 'FIX', d: 'WH', e: 'STER' };
+  let migrated = false;
+  state.scenes.forEach(s => {
+    if (Array.isArray(s.letters)) {
+      const next = s.letters.map(l => map[l] || l);
+      if (next.some((v, i) => v !== s.letters[i])) {
+        s.letters = next;
+        migrated = true;
+      }
+    }
+  });
+  if (migrated) saveScenes();
 }
 
 function saveScenes() {
@@ -124,7 +136,7 @@ function handleSubmit(e) {
     return;
   }
   if (letters.length === 0) {
-    alert('Please choose at least one letter (A-E)');
+    alert('Please choose at least one option (MOVE, KEEP, FIX, WH, STER)');
     return;
   }
   if (values.length === 0) {
@@ -191,7 +203,7 @@ function renderTestResults() {
   const selected = Array.from(document.querySelectorAll('input[name="testLetter"]:checked')).map(cb => cb.value);
 
   if (!category && selected.length === 0) {
-    els.testResults.innerHTML = '<div class="test-empty">Select category and letters above to see matching scenes</div>';
+    els.testResults.innerHTML = '<div class="test-empty">Select category and options above to see matching scenes</div>';
     return;
   }
   if (!category) {
@@ -199,7 +211,7 @@ function renderTestResults() {
     return;
   }
   if (selected.length === 0) {
-    els.testResults.innerHTML = '<div class="test-empty">Select letters to see matching scenes</div>';
+    els.testResults.innerHTML = '<div class="test-empty">Select options to see matching scenes</div>';
     return;
   }
 
@@ -214,7 +226,7 @@ function renderTestResults() {
   let html = `<div class="test-results-summary">Selected: ${categoryTag} ${selectedTags} &nbsp;&middot;&nbsp; ${matches.length} scene(s) matched</div>`;
 
   if (matches.length === 0) {
-    html += '<div class="test-empty">No scenes match the selected category and letters</div>';
+    html += '<div class="test-empty">No scenes match the selected category and options</div>';
   } else {
     html += matches.map(scene => `
       <div class="result-card">
