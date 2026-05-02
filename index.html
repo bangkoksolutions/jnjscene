@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scene Manager</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Scene Manager</h1>
+    <button id="newSceneBtn" class="btn btn-primary">+ New Scene</button>
+  </header>
+
+  <main>
+    <section class="test-area">
+      <h2>Test Area</h2>
+      <p class="test-hint">Select category and letters to find matching scenes</p>
+      <div class="form-group">
+        <label for="testCategory">Category</label>
+        <select id="testCategory" class="select-input">
+          <option value="">-- Select category --</option>
+          <option value="Implant">Implant</option>
+          <option value="Instrument">Instrument</option>
+        </select>
+      </div>
+      <div class="letters-group" id="testLetters">
+        <label class="letter-checkbox"><input type="checkbox" name="testLetter" value="a"> A</label>
+        <label class="letter-checkbox"><input type="checkbox" name="testLetter" value="b"> B</label>
+        <label class="letter-checkbox"><input type="checkbox" name="testLetter" value="c"> C</label>
+        <label class="letter-checkbox"><input type="checkbox" name="testLetter" value="d"> D</label>
+        <label class="letter-checkbox"><input type="checkbox" name="testLetter" value="e"> E</label>
+      </div>
+      <div class="test-controls">
+        <span class="match-mode-label">Mode: <strong>Exact match</strong></span>
+        <button type="button" id="clearTestBtn" class="btn btn-sm btn-secondary">Clear</button>
+      </div>
+      <div id="testResults" class="test-results"></div>
+    </section>
+
+    <section class="scenes-list">
+      <h2>Scenes</h2>
+      <div id="scenesList"></div>
+      <p id="emptyState" class="empty-state">No scenes yet. Create one to start.</p>
+    </section>
+  </main>
+</div>
+
+<div id="sceneModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 id="modalTitle">New Scene</h2>
+      <button class="close-btn" id="closeModal">&times;</button>
+    </div>
+
+    <form id="sceneForm">
+      <div class="form-group">
+        <label for="sceneName">Scene Name</label>
+        <input type="text" id="sceneName" required placeholder="e.g. Customer Registration">
+      </div>
+
+      <div class="form-group">
+        <label for="sceneCategory">Category</label>
+        <select id="sceneCategory" class="select-input" required>
+          <option value="">-- Select category --</option>
+          <option value="Implant">Implant</option>
+          <option value="Instrument">Instrument</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Choose Letters</label>
+        <div class="letters-group">
+          <label class="letter-checkbox"><input type="checkbox" name="letter" value="a"> A</label>
+          <label class="letter-checkbox"><input type="checkbox" name="letter" value="b"> B</label>
+          <label class="letter-checkbox"><input type="checkbox" name="letter" value="c"> C</label>
+          <label class="letter-checkbox"><input type="checkbox" name="letter" value="d"> D</label>
+          <label class="letter-checkbox"><input type="checkbox" name="letter" value="e"> E</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Values</label>
+        <div class="values-group">
+          <label class="value-checkbox"><input type="checkbox" name="value" value="firstname"> First Name</label>
+          <label class="value-checkbox"><input type="checkbox" name="value" value="lastname"> Last Name</label>
+          <label class="value-checkbox"><input type="checkbox" name="value" value="address"> Address</label>
+          <label class="value-checkbox"><input type="checkbox" name="value" value="phone"> Phone</label>
+          <label class="value-checkbox"><input type="checkbox" name="value" value="email"> Email</label>
+          <label class="value-checkbox"><input type="checkbox" name="value" value="birthdate"> Birth Date</label>
+          <label class="value-checkbox"><input type="checkbox" name="value" value="gender"> Gender</label>
+          <label class="value-checkbox"><input type="checkbox" name="value" value="company"> Company</label>
+        </div>
+        <div class="custom-value">
+          <input type="text" id="customValueInput" placeholder="Add custom value...">
+          <button type="button" id="addCustomValue" class="btn btn-sm">Add</button>
+        </div>
+        <div id="customValuesList" class="custom-values-list"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Scene</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
